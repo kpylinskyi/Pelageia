@@ -1,5 +1,4 @@
-#ifndef PELAGEIA_CONFIG_HPP
-#define PELAGEIA_CONFIG_HPP
+#pragma once
 
 namespace pel {
 
@@ -10,5 +9,3 @@ namespace pel {
 #endif
 
 } // namespace pel
-
-#endif //PELAGEIA_CONFIG_HPP

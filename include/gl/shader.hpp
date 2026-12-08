@@ -1,8 +1,5 @@
-#ifndef PEL_SHADER_H
-#define PEL_SHADER_H
+#pragma once
 
 namespace pel {
 
 } // namespace pel
-
-#endif // PEL_SHADER_H
