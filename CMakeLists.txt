@@ -21,6 +21,7 @@ add_executable(Pelageia)
 target_sources(Pelageia PRIVATE
         src/main.cpp
         src/app/window.cpp
+        src/core/paths.cpp
         src/gl/debug.cpp
         src/gl/shader.cpp
 )
@@ -31,8 +32,15 @@ target_link_libraries(Pelageia PRIVATE glad glfw glm::glm imgui)
 
 target_compile_definitions(Pelageia PRIVATE
         GLFW_INCLUDE_NONE                                   # glad provides the GL headers
-        PEL_SHADER_DIR="${PROJECT_SOURCE_DIR}/shaders"      # shaders are read from the source tree
+        # Debug reads shaders from the source tree; other configs from the copy next to the executable.
+        PEL_SHADER_DIR="$<IF:$<CONFIG:Debug>,${PROJECT_SOURCE_DIR}/shaders,shaders>"
 )
+
+# Copy shaders next to the executable on every build.
+add_custom_target(PelageiaShaders
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+                ${PROJECT_SOURCE_DIR}/shaders $<TARGET_FILE_DIR:Pelageia>/shaders)
+add_dependencies(Pelageia PelageiaShaders)
 
 pel_enable_warnings(Pelageia)
 
