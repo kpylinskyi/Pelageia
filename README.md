@@ -4,18 +4,18 @@ A GPU-driven renderer in OpenGL 4.6.
 
 ## Build
 
-Requirements: CMake 3.24+, a C++20 compiler (MSVC, MinGW or Clang), git, a GPU with OpenGL 4.6.
+Requirements: CMake 3.24+, Ninja, a C++20 compiler (MSVC, MinGW or Clang), git, a GPU with OpenGL 4.6.
 Runs on Windows and Linux; macOS is not supported (Apple's OpenGL stops at 4.1).
 Dependencies (GLFW, glm, Dear ImGui) are downloaded automatically on the first configure.
 
 ```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
-cmake --build build --config Debug
+cmake --preset debug
+cmake --build --preset debug
 ```
 
-The executable is `build/Pelageia` with single-config generators (Ninja, Makefiles),
-or `build/Debug/Pelageia.exe` with Visual Studio, which ignores `CMAKE_BUILD_TYPE`
-and takes the configuration from `--config`.
+Presets: `debug`, `release`, `relwithdebinfo` (optimized, with symbols for profiling).
+Each builds into `build/<preset>/`, e.g. `build/debug/Pelageia`.
+With MSVC, run these from a Developer Command Prompt so Ninja finds `cl.exe`.
 
 ## Dependencies
 
