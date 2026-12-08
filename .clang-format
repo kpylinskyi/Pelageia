@@ -11,7 +11,24 @@ BreakBeforeBraces: Allman
 AllowShortFunctionsOnASingleLine: Inline
 AllowShortBlocksOnASingleLine: Never
 AllowShortIfStatementsOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: true
 AlignTrailingComments: true
 SpacesBeforeTrailingComments: 1
-IncludeBlocks: Preserve
-SortIncludes: Never
+InsertBraces: true
+InsertNewlineAtEOF: true
+SeparateDefinitionBlocks: Always
+
+# Includes: own header, project, third-party (glad first), standard library.
+SortIncludes: CaseInsensitive
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^"'
+    Priority: 1
+  - Regex: '^<glad/'
+    Priority: 2
+    SortPriority: 2
+  - Regex: '^<[a-z_]+>$'
+    Priority: 4
+  - Regex: '^<'
+    Priority: 2
+    SortPriority: 3

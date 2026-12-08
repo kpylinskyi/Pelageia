@@ -38,6 +38,7 @@ namespace pel
         void set_vsync(bool vsync) const; // makes this window's context current
 
         [[nodiscard]] Size framebuffer_size() const;
+
         [[nodiscard]] GLFWwindow* handle() const { return m_window; }
 
     private:

@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.24)
 project(Pelageia
-        VERSION 0.1.0
-        DESCRIPTION "GPU-driven renderer in OpenGL 4.6"
-        LANGUAGES C CXX)
+    VERSION 0.1.0
+    DESCRIPTION "GPU-driven renderer in OpenGL 4.6"
+    LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -19,11 +19,11 @@ add_subdirectory(external/glad)
 add_executable(Pelageia)
 
 target_sources(Pelageia PRIVATE
-        src/main.cpp
-        src/app/window.cpp
-        src/core/paths.cpp
-        src/gl/debug.cpp
-        src/gl/shader.cpp
+    src/main.cpp
+    src/app/window.cpp
+    src/core/paths.cpp
+    src/gl/debug.cpp
+    src/gl/shader.cpp
 )
 
 target_include_directories(Pelageia PRIVATE ${PROJECT_SOURCE_DIR}/include)
@@ -31,15 +31,15 @@ target_include_directories(Pelageia PRIVATE ${PROJECT_SOURCE_DIR}/include)
 target_link_libraries(Pelageia PRIVATE glad glfw glm::glm imgui)
 
 target_compile_definitions(Pelageia PRIVATE
-        GLFW_INCLUDE_NONE                                   # glad provides the GL headers
-        # Debug reads shaders from the source tree; other configs from the copy next to the executable.
-        PEL_SHADER_DIR="$<IF:$<CONFIG:Debug>,${PROJECT_SOURCE_DIR}/shaders,shaders>"
+    GLFW_INCLUDE_NONE # glad provides the GL headers
+    # Debug reads shaders from the source tree; other configs from the copy next to the executable.
+    PEL_SHADER_DIR="$<IF:$<CONFIG:Debug>,${PROJECT_SOURCE_DIR}/shaders,shaders>"
 )
 
 # Copy shaders next to the executable on every build.
 add_custom_target(PelageiaShaders
-        COMMAND ${CMAKE_COMMAND} -E copy_directory
-                ${PROJECT_SOURCE_DIR}/shaders $<TARGET_FILE_DIR:Pelageia>/shaders)
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${PROJECT_SOURCE_DIR}/shaders $<TARGET_FILE_DIR:Pelageia>/shaders)
 add_dependencies(Pelageia PelageiaShaders)
 
 pel_enable_warnings(Pelageia)
@@ -51,7 +51,7 @@ if(MINGW)
     get_filename_component(_mingw_bin "${CMAKE_CXX_COMPILER}" DIRECTORY)
     if(EXISTS "${_mingw_bin}/libwinpthread-1.dll")
         add_custom_command(TARGET Pelageia POST_BUILD
-                COMMAND ${CMAKE_COMMAND} -E copy_if_different
-                        "${_mingw_bin}/libwinpthread-1.dll" "$<TARGET_FILE_DIR:Pelageia>")
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${_mingw_bin}/libwinpthread-1.dll" "$<TARGET_FILE_DIR:Pelageia>")
     endif()
 endif()

@@ -14,18 +14,12 @@ namespace pel::gl
         {
             switch (source)
             {
-            case GL_DEBUG_SOURCE_API:
-                return "API";
-            case GL_DEBUG_SOURCE_WINDOW_SYSTEM:
-                return "window system";
-            case GL_DEBUG_SOURCE_SHADER_COMPILER:
-                return "shader compiler";
-            case GL_DEBUG_SOURCE_THIRD_PARTY:
-                return "third party";
-            case GL_DEBUG_SOURCE_APPLICATION:
-                return "application";
-            default:
-                return "other";
+            case GL_DEBUG_SOURCE_API: return "API";
+            case GL_DEBUG_SOURCE_WINDOW_SYSTEM: return "window system";
+            case GL_DEBUG_SOURCE_SHADER_COMPILER: return "shader compiler";
+            case GL_DEBUG_SOURCE_THIRD_PARTY: return "third party";
+            case GL_DEBUG_SOURCE_APPLICATION: return "application";
+            default: return "other";
             }
         }
 
@@ -33,24 +27,15 @@ namespace pel::gl
         {
             switch (type)
             {
-            case GL_DEBUG_TYPE_ERROR:
-                return "error";
-            case GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR:
-                return "deprecated";
-            case GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR:
-                return "undefined behavior";
-            case GL_DEBUG_TYPE_PORTABILITY:
-                return "portability";
-            case GL_DEBUG_TYPE_PERFORMANCE:
-                return "performance";
-            case GL_DEBUG_TYPE_MARKER:
-                return "marker";
-            case GL_DEBUG_TYPE_PUSH_GROUP:
-                return "push group";
-            case GL_DEBUG_TYPE_POP_GROUP:
-                return "pop group";
-            default:
-                return "other";
+            case GL_DEBUG_TYPE_ERROR: return "error";
+            case GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR: return "deprecated";
+            case GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR: return "undefined behavior";
+            case GL_DEBUG_TYPE_PORTABILITY: return "portability";
+            case GL_DEBUG_TYPE_PERFORMANCE: return "performance";
+            case GL_DEBUG_TYPE_MARKER: return "marker";
+            case GL_DEBUG_TYPE_PUSH_GROUP: return "push group";
+            case GL_DEBUG_TYPE_POP_GROUP: return "pop group";
+            default: return "other";
             }
         }
 
@@ -58,16 +43,11 @@ namespace pel::gl
         {
             switch (severity)
             {
-            case GL_DEBUG_SEVERITY_HIGH:
-                return "high";
-            case GL_DEBUG_SEVERITY_MEDIUM:
-                return "medium";
-            case GL_DEBUG_SEVERITY_LOW:
-                return "low";
-            case GL_DEBUG_SEVERITY_NOTIFICATION:
-                return "notification";
-            default:
-                return "unknown";
+            case GL_DEBUG_SEVERITY_HIGH: return "high";
+            case GL_DEBUG_SEVERITY_MEDIUM: return "medium";
+            case GL_DEBUG_SEVERITY_LOW: return "low";
+            case GL_DEBUG_SEVERITY_NOTIFICATION: return "notification";
+            default: return "unknown";
             }
         }
 
