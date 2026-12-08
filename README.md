@@ -9,9 +9,12 @@ Dependencies (GLFW, glm, Dear ImGui) are downloaded automatically on the first c
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
-cmake --build build
-./build/Pelageia
+cmake --build build --config Debug
 ```
+
+The executable is `build/Pelageia` with single-config generators (Ninja, Makefiles),
+or `build/Debug/Pelageia.exe` with Visual Studio, which ignores `CMAKE_BUILD_TYPE`
+and takes the configuration from `--config`.
 
 ## Dependencies
 
