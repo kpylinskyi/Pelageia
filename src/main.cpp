@@ -9,7 +9,8 @@
 
 int main()
 {
-    try {
+    try
+    {
         constexpr pel::WindowDesc desc{
             .size = {.width = 1280, .height = 720},
             .title = "Pelageia",
@@ -18,7 +19,8 @@ int main()
 
         const pel::Window window{desc};
 
-        while (!window.should_close()) {
+        while (!window.should_close())
+        {
             pel::Window::poll_events();
 
             const auto [width, height] = window.framebuffer_size();
@@ -28,7 +30,9 @@ int main()
 
             window.swap_buffers();
         }
-    } catch (const std::exception& e) {
+    }
+    catch (const std::exception& e)
+    {
         std::cerr << "Fatal: " << e.what() << '\n';
         return EXIT_FAILURE;
     }

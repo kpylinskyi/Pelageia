@@ -1,6 +1,7 @@
 #pragma once
 
-namespace pel {
+namespace pel
+{
 
 #ifdef NDEBUG
     inline constexpr bool debug_build = false;

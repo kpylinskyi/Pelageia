@@ -12,16 +12,18 @@ namespace pel
         int height = 0;
     };
 
-    struct WindowDesc {
+    struct WindowDesc
+    {
         Size size = {.width = 1280, .height = 720};
         std::string_view title = "Pelageia";
         bool vsync = true;
         bool debug_context = false;
     };
 
-    class Window {
+    class Window
+    {
     public:
-        explicit Window(const WindowDesc &desc);
+        explicit Window(const WindowDesc& desc);
         ~Window();
 
         // One window = one OS resource: allow only moving.
@@ -36,7 +38,10 @@ namespace pel
         void set_vsync(bool vsync) const; // makes this window's context current
 
         [[nodiscard]] Size framebuffer_size() const;
-        [[nodiscard]] GLFWwindow* handle() const { return m_window; }
+        [[nodiscard]] GLFWwindow* handle() const
+        {
+            return m_window;
+        }
 
     private:
         void destroy() noexcept;
