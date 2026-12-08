@@ -1,5 +1,6 @@
 #include "app/window.hpp"
 #include "core/config.hpp"
+#include "gl/debug.hpp"
 
 #include <glad/gl.h>
 
@@ -14,6 +15,11 @@ int main()
         constexpr pel::WindowDesc desc{.debug_context = pel::debug_build};
 
         const pel::Window window{desc};
+
+        if (desc.debug_context)
+        {
+            pel::gl::enable_debug_output();
+        }
 
         while (!window.should_close())
         {

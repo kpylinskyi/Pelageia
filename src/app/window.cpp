@@ -16,9 +16,11 @@ namespace pel
         // Not thread-safe: GLFW may only be used from the main thread.
         int g_window_count = 0;
 
-        void glfw_error_callback(const int error, const char* description)
+        void glfw_error_callback(const int error, const char* description) noexcept
         {
-            std::cerr << "GLFW Error: " << error << ": " << description << '\n';
+            // GLFW error codes are hex constants.
+            std::cerr << "GLFW [0x" << std::hex << error << std::dec << "]: " << description
+                      << '\n';
         }
 
         void acquire_glfw()

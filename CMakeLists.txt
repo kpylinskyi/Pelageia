@@ -23,6 +23,7 @@ add_executable(Pelageia)
 target_sources(Pelageia PRIVATE
         src/main.cpp
         src/app/window.cpp
+        src/gl/debug.cpp
         src/gl/shader.cpp
 )
 
