@@ -4,8 +4,12 @@
 #include <string>
 
 #ifdef _WIN32
-#define WIN32_LEAN_AND_MEAN
-#define NOMINMAX
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN // skip rarely used Windows headers
+#endif
+#ifndef NOMINMAX // MinGW has NOMINMAX defined
+#define NOMINMAX // no Windows min/max macros, which break std::min, std::max and glm
+#endif
 #include <windows.h>
 #endif
 
