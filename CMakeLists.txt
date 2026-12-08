@@ -26,10 +26,7 @@ target_sources(Pelageia PRIVATE
         src/gl/shader.cpp
 )
 
-target_include_directories(Pelageia PRIVATE
-        ${PROJECT_SOURCE_DIR}/include
-        ${PROJECT_SOURCE_DIR}/src
-)
+target_include_directories(Pelageia PRIVATE ${PROJECT_SOURCE_DIR}/include)
 
 target_link_libraries(Pelageia PRIVATE glad glfw glm::glm imgui)
 
