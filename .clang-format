@@ -1,0 +1,17 @@
+# Pelageia code style
+BasedOnStyle: LLVM
+Standard: c++20
+IndentWidth: 4
+ColumnLimit: 100
+NamespaceIndentation: All
+AccessModifierOffset: -4
+PointerAlignment: Left
+ReferenceAlignment: Left
+BreakBeforeBraces: Allman
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortBlocksOnASingleLine: Never
+AllowShortIfStatementsOnASingleLine: Never
+AlignTrailingComments: true
+SpacesBeforeTrailingComments: 1
+IncludeBlocks: Preserve
+SortIncludes: Never
