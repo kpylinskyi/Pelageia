@@ -44,6 +44,12 @@ add_dependencies(Pelageia PelageiaShaders)
 
 pel_enable_warnings(Pelageia)
 
+option(PEL_CLANG_TIDY "Run clang-tidy on Pelageia sources while compiling" OFF)
+if(PEL_CLANG_TIDY)
+    find_program(PEL_CLANG_TIDY_EXE NAMES clang-tidy REQUIRED)
+    set_target_properties(Pelageia PROPERTIES CXX_CLANG_TIDY "${PEL_CLANG_TIDY_EXE}")
+endif()
+
 # MinGW workaround: link libgcc and libstdc++ statically, so Pelageia.exe also runs outside CLion.
 if(MINGW)
     target_link_options(Pelageia PRIVATE -static-libgcc -static-libstdc++)

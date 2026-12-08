@@ -25,11 +25,18 @@
       "displayName": "Release with debug info (profiling)",
       "inherits": "base",
       "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "tidy",
+      "displayName": "Debug + clang-tidy",
+      "inherits": "debug",
+      "cacheVariables": { "PEL_CLANG_TIDY": "ON" }
     }
   ],
   "buildPresets": [
-    { "name": "Debug", "configurePreset": "debug" },
-    { "name": "Release", "configurePreset": "release" },
-    { "name": "Profiling", "configurePreset": "relwithdebinfo" }
+    { "name": "debug", "configurePreset": "debug" },
+    { "name": "release", "configurePreset": "release" },
+    { "name": "profiling", "configurePreset": "relwithdebinfo" },
+    { "name": "tidy", "configurePreset": "tidy" }
   ]
 }
