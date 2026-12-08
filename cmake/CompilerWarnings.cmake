@@ -9,4 +9,7 @@ function(pel_enable_warnings target)
             -Woverloaded-virtual -Wnull-dereference
             -Wconversion -Wsign-conversion)
     endif()
+
+    # Fail the build on warnings; override with: cmake --compile-no-warning-as-error
+    set_target_properties(${target} PROPERTIES COMPILE_WARNING_AS_ERROR ON)
 endfunction()
