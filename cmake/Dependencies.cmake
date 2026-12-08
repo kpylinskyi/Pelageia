@@ -1,6 +1,6 @@
 # Third-party dependencies
 include(FetchContent)
-set(FETCHCONTENT_UPDATES_DISCONNECTED ON CACHE BOOL "" FORCE)
+set(FETCHCONTENT_UPDATES_DISCONNECTED ON CACHE BOOL "Skip update checks of fetched dependencies")
 
 # GLFW: window, input, OpenGL context
 set(GLFW_BUILD_DOCS     OFF CACHE BOOL "" FORCE)
