@@ -6,6 +6,7 @@ function(pel_enable_warnings target)
         target_compile_options(${target} PRIVATE
                 -Wall -Wextra -Wpedantic
                 -Wshadow -Wnon-virtual-dtor -Wold-style-cast
-                -Woverloaded-virtual -Wnull-dereference)
+                -Woverloaded-virtual -Wnull-dereference
+                -Wconversion -Wsign-conversion)
     endif()
 endfunction()
