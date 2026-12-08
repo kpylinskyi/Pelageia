@@ -10,9 +10,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 list(APPEND CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake)
 
-# fetch dependencies
 include(Dependencies)
-# enable compiler warnings
 include(CompilerWarnings)
 
 # glad (OpenGL 4.6 core loader)

@@ -2,7 +2,7 @@
 
 #include <string_view>
 
-struct GLFWwindow; // forward declaration
+struct GLFWwindow;
 
 namespace pel
 {
@@ -45,5 +45,4 @@ namespace pel
 
         GLFWwindow* m_window = nullptr;
     };
-
 } // namespace pel

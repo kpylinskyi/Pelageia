@@ -122,7 +122,6 @@ namespace pel
     void Window::set_vsync(const bool vsync) const
     {
         assert(m_window && "use of a moved-from Window");
-        // the swap interval applies to the current context
         glfwMakeContextCurrent(m_window);
         glfwSwapInterval(vsync ? 1 : 0);
     }
