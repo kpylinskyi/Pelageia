@@ -1,13 +1,35 @@
-#include <cstdio>
-#include <span>
-#include <string_view>
+#include "app/window.hpp"
+#include "core/config.hpp"
 
+#include <glad/gl.h>
 
-int main(const int argc, char* argv[])
+#include <cstdlib>
+#include <exception>
+#include <iostream>
+
+int main()
 {
-    for (const std::string_view arg : std::span(argv, static_cast<std::size_t>(argc)).subspan(1)) {
-        std::printf("arg: %.*s\n", static_cast<int>(arg.size()), arg.data());
-    }
+    try {
+        constexpr pel::WindowDesc desc{
+            .size = {.width = 1280, .height = 720},
+            .title = "Pelageia",
+            .debug_context = pel::debug_build,
+        };
 
-    return 0;
+        const pel::Window window{desc};
+
+        while (!window.should_close()) {
+            pel::Window::poll_events();
+
+            const auto [width, height] = window.framebuffer_size();
+            glViewport(0, 0, width, height);
+            glClearColor(0.09f, 0.11f, 0.15f, 1.0f);
+            glClear(GL_COLOR_BUFFER_BIT);
+
+            window.swap_buffer();
+        }
+    } catch (const std::exception& e) {
+        std::cerr << "Fatal: " << e.what() << '\n';
+        return EXIT_FAILURE;
+    }
 }

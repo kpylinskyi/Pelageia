@@ -22,19 +22,19 @@ namespace pel
 
     class Window {
     public:
-        explicit Window(WindowDesc desc);
+        explicit Window(const WindowDesc &desc);
         ~Window();
 
-        // Only one window allowed
+        // One window = one OS resource: allow only moving.
         Window(const Window&) = delete;
         Window& operator=(const Window&) = delete;
-        Window(Window&&) = delete;
-        Window& operator=(Window&&) = delete;
+        Window(Window&& other) noexcept;
+        Window& operator=(Window&& other) noexcept;
 
         [[nodiscard]] bool should_close() const;
-        void poll_events();
-        void swap_buffer();
-        void set_vsync(bool vsync);
+        static void poll_events();
+        void swap_buffer() const;
+        static void set_vsync(bool vsync);
 
         [[nodiscard]] Size framebuffer_size() const;
         [[nodiscard]] GLFWwindow* handle() const { return m_window; };
