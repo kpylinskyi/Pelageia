@@ -38,4 +38,9 @@ int main()
         std::cerr << "Fatal: " << e.what() << '\n';
         return EXIT_FAILURE;
     }
+    catch (...)
+    {
+        std::cerr << "Fatal: unknown exception\n";
+        return EXIT_FAILURE;
+    }
 }
