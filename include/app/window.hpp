@@ -39,6 +39,8 @@ namespace pel
         [[nodiscard]] GLFWwindow* handle() const { return m_window; }
 
     private:
+        void destroy() noexcept;
+
         GLFWwindow* m_window = nullptr;
     };
 

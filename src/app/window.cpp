@@ -57,9 +57,9 @@ namespace pel {
 
         glfwMakeContextCurrent(m_window);
 
-        if (!gladLoadGL(glfwGetProcAddress)) {
-            glfwDestroyWindow(m_window);
-            release_glfw();
+        if (!gladLoadGL(glfwGetProcAddress))
+        {
+            destroy();
             throw std::runtime_error("gladLoadGL failed");
         }
 
@@ -68,11 +68,7 @@ namespace pel {
 
     Window::~Window()
     {
-        if (m_window)
-        {
-            glfwDestroyWindow(m_window);
-            release_glfw();
-        }
+        destroy();
     }
 
     Window::Window(Window&& other) noexcept
@@ -84,14 +80,31 @@ namespace pel {
     {
         if (this != &other)
         {
-            if (m_window)
-            {
-                glfwDestroyWindow(m_window);
-                release_glfw();
-            }
+            destroy();
             m_window = std::exchange(other.m_window, nullptr);
         }
         return *this;
+    }
+
+    void Window::destroy() noexcept
+    {
+        if (m_window)
+        {
+            glfwDestroyWindow(m_window);
+            m_window = nullptr;
+            release_glfw();
+        }
+    }
+
+    bool Window::should_close() const
+    {
+        assert(m_window && "use of a moved-from Window");
+        return glfwWindowShouldClose(m_window) == GLFW_TRUE;
+    }
+
+    void Window::poll_events()
+    {
+        glfwPollEvents();
     }
 
     bool Window::should_close() const { return glfwWindowShouldClose(m_window); }
