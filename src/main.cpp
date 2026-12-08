@@ -11,11 +11,7 @@ int main()
 {
     try
     {
-        constexpr pel::WindowDesc desc{
-            .size = {.width = 1280, .height = 720},
-            .title = "Pelageia",
-            .debug_context = pel::debug_build,
-        };
+        constexpr pel::WindowDesc desc{.debug_context = pel::debug_build};
 
         const pel::Window window{desc};
 
