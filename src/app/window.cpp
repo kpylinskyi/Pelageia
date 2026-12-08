@@ -96,8 +96,13 @@ namespace pel {
 
     bool Window::should_close() const { return glfwWindowShouldClose(m_window); }
     void Window::poll_events()        { glfwPollEvents(); }
-    void Window::swap_buffer()  const { glfwSwapBuffers(m_window); }
-    void Window::set_vsync(const bool vsync) { glfwSwapInterval(vsync); }
+    void Window::swap_buffers() const { glfwSwapBuffers(m_window); }
+
+    void Window::set_vsync(const bool vsync) const {
+        // the swap interval applies to the current context
+        glfwMakeContextCurrent(m_window);
+        glfwSwapInterval(vsync ? 1 : 0);
+    }
 
     Size Window::framebuffer_size() const {
         Size size {};

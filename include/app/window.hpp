@@ -32,11 +32,11 @@ namespace pel
 
         [[nodiscard]] bool should_close() const;
         static void poll_events();
-        void swap_buffer() const;
-        static void set_vsync(bool vsync);
+        void swap_buffers() const;
+        void set_vsync(bool vsync) const; // makes this window's context current
 
         [[nodiscard]] Size framebuffer_size() const;
-        [[nodiscard]] GLFWwindow* handle() const { return m_window; };
+        [[nodiscard]] GLFWwindow* handle() const { return m_window; }
 
     private:
         GLFWwindow* m_window = nullptr;

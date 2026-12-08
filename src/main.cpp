@@ -26,7 +26,7 @@ int main()
             glClearColor(0.09f, 0.11f, 0.15f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT);
 
-            window.swap_buffer();
+            window.swap_buffers();
         }
     } catch (const std::exception& e) {
         std::cerr << "Fatal: " << e.what() << '\n';
