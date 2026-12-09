@@ -4,7 +4,7 @@ A GPU-driven renderer in OpenGL 4.6.
 
 ## Build
 
-Requirements: CMake 3.24+, Ninja, a C++20 compiler (MSVC, MinGW or Clang), git, a GPU with OpenGL 4.6.
+Requirements: CMake 3.25+, Ninja, a C++20 compiler (MSVC, MinGW or Clang), git, a GPU with OpenGL 4.6.
 Runs on Windows and Linux; macOS is not supported (Apple's OpenGL stops at 4.1).
 Dependencies (GLFW, glm, Dear ImGui) are downloaded automatically on the first configure.
 
