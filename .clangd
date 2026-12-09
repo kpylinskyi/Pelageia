@@ -1,0 +1,3 @@
+# used by Zed, VS Code, etc.
+CompileFlags:
+  CompilationDatabase: build/debug

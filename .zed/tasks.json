@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Configure (debug)",
+    "command": "cmake",
+    "args": ["--preset", "debug"]
+  },
+  {
+    "label": "Build (Debug)",
+    "command": "cmake",
+    "args": ["--build", "--preset", "Debug"]
+  },
+  {
+    "label": "Run (Debug)",
+    "command": "./build/debug/Pelageia"
+  },
+  {
+    "label": "Configure (tidy)",
+    "command": "cmake",
+    "args": ["--preset", "tidy"]
+  },
+  {
+    "label": "Build (Tidy)",
+    "command": "cmake",
+    "args": ["--build", "--preset", "Tidy"]
+  }
+]

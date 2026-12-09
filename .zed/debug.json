@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Debug Pelageia",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "./build/debug/Pelageia.exe",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "Build (Debug)"
+  }
+]
