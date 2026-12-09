@@ -23,8 +23,9 @@ ExcludeHeaderFilterRegex: '_deps|external' # fetched and vendored libraries
 WarningsAsErrors: ''
 
 CheckOptions:
-  # fmt/spdlog format strings are checked at compile time; spdlog catches runtime errors itself.
-  bugprone-exception-escape.IgnoredExceptions: 'format_error'
+  # format_error: fmt/spdlog format strings are checked at compile time.
+  # bad_array_new_length: from spdlog's own error handler (MSVC headers); cannot trigger.
+  bugprone-exception-escape.IgnoredExceptions: 'format_error,bad_array_new_length'
   misc-non-private-member-variables-in-classes.IgnoreClassesWithAllMemberVariablesBeingPublic: true
   readability-identifier-naming.NamespaceCase: lower_case
   readability-identifier-naming.ClassCase: CamelCase
