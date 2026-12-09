@@ -1,0 +1,65 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  create:
+    name: Create release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create GitHub release
+        run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  build:
+    name: Build ${{ matrix.name }}
+    needs: create
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - { name: linux-x64, os: ubuntu-latest }
+          - { name: windows-x64, os: windows-latest }
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install GLFW dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwayland-dev libxkbcommon-dev xorg-dev
+      - name: Set up MSVC
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Build (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          cmake --preset release
+          cmake --build --preset release
+      - name: Build (Windows, static MSVC runtime)
+        if: runner.os == 'Windows'
+        env: { CC: cl, CXX: cl }
+        run: |
+          cmake --preset release -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+          cmake --build --preset release
+
+      - name: Package and upload (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          archive="Pelageia-${GITHUB_REF_NAME}-${{ matrix.name }}.tar.gz"
+          tar -czf "$archive" -C build/release Pelageia shaders
+          gh release upload "$GITHUB_REF_NAME" "$archive" --clobber
+      - name: Package and upload (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = "Pelageia-$env:GITHUB_REF_NAME-${{ matrix.name }}.zip"
+          Compress-Archive -Path build/release/Pelageia.exe, build/release/shaders -DestinationPath $archive
+          gh release upload "$env:GITHUB_REF_NAME" $archive --clobber
