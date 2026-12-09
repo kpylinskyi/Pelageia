@@ -15,8 +15,10 @@ cmake --build --preset debug
 
 Configure presets: `debug`, `release`, `relwithdebinfo` (optimized, with symbols for profiling)
 and `tidy` (debug build that also runs clang-tidy); build presets: `debug`, `release`, `profiling`, `tidy`.
-Each builds into `build/<preset>/`, e.g. `build/debug/Pelageia`.
+Each builds into `build/<configure preset>/`, e.g. `build/debug/Pelageia`.
 With MSVC, run these from a Developer Command Prompt so Ninja finds `cl.exe`.
+Configure the `debug` preset once before opening the project in Zed or VS Code: clangd reads
+`build/debug/compile_commands.json` (see `.clangd`).
 
 ## Dependencies
 
