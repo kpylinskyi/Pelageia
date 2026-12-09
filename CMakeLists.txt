@@ -21,6 +21,7 @@ add_executable(Pelageia)
 target_sources(Pelageia PRIVATE
     src/main.cpp
     src/app/window.cpp
+    src/core/logging.cpp
     src/core/paths.cpp
     src/gl/debug.cpp
     src/gl/shader.cpp
@@ -28,7 +29,7 @@ target_sources(Pelageia PRIVATE
 
 target_include_directories(Pelageia PRIVATE ${PROJECT_SOURCE_DIR}/include)
 
-target_link_libraries(Pelageia PRIVATE glad glfw glm::glm imgui)
+target_link_libraries(Pelageia PRIVATE glad glfw glm::glm imgui spdlog::spdlog)
 
 target_compile_definitions(Pelageia PRIVATE
     GLFW_INCLUDE_NONE # glad provides the GL headers

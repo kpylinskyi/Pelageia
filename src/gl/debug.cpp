@@ -1,9 +1,9 @@
 #include "gl/debug.hpp"
 
 #include <glad/gl.h>
+#include <spdlog/spdlog.h>
 
 #include <cstddef>
-#include <iostream>
 #include <string_view>
 
 namespace pel::gl
@@ -39,15 +39,15 @@ namespace pel::gl
             }
         }
 
-        constexpr std::string_view severity_name(const GLenum severity)
+        constexpr spdlog::level::level_enum log_level(const GLenum severity)
         {
             switch (severity)
             {
-            case GL_DEBUG_SEVERITY_HIGH: return "high";
-            case GL_DEBUG_SEVERITY_MEDIUM: return "medium";
-            case GL_DEBUG_SEVERITY_LOW: return "low";
-            case GL_DEBUG_SEVERITY_NOTIFICATION: return "notification";
-            default: return "unknown";
+            case GL_DEBUG_SEVERITY_HIGH: return spdlog::level::err;
+            case GL_DEBUG_SEVERITY_MEDIUM: return spdlog::level::warn;
+            case GL_DEBUG_SEVERITY_LOW: return spdlog::level::info;
+            case GL_DEBUG_SEVERITY_NOTIFICATION: return spdlog::level::trace;
+            default: return spdlog::level::debug;
             }
         }
 
@@ -62,8 +62,8 @@ namespace pel::gl
                 text.remove_suffix(1); // some drivers end messages with a newline
             }
 
-            std::cerr << "GL [" << severity_name(severity) << "] " << type_name(type) << " ("
-                      << source_name(source) << ", id " << id << "): " << text << '\n';
+            spdlog::log(log_level(severity), "GL {} ({}, id {}): {}", type_name(type),
+                        source_name(source), id, text);
         }
     } // namespace
 
@@ -71,9 +71,9 @@ namespace pel::gl
     {
         GLint flags = 0;
         glGetIntegerv(GL_CONTEXT_FLAGS, &flags);
-        if ((flags & GL_CONTEXT_FLAG_DEBUG_BIT) == 0)
+        if ((static_cast<GLuint>(flags) & GLuint{GL_CONTEXT_FLAG_DEBUG_BIT}) == 0)
         {
-            std::cerr << "GL debug output unavailable: no debug context\n";
+            spdlog::warn("GL debug output unavailable: no debug context");
             return;
         }
 

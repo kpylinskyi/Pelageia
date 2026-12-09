@@ -1,8 +1,19 @@
-//
-// Created by kpyli on 09/12/2026.
-//
+#pragma once
 
-#ifndef PELAGEIA_LOGGING_HPP
-#define PELAGEIA_LOGGING_HPP
+namespace pel
+{
+    class ScopedLogging
+    {
+    public:
+        ScopedLogging();
+        ~ScopedLogging();
 
-#endif //PELAGEIA_LOGGING_HPP
+        // delete copy
+        ScopedLogging(const ScopedLogging&) = delete;
+        ScopedLogging& operator=(const ScopedLogging&) = delete;
+
+        // delete move
+        ScopedLogging(ScopedLogging&&) = delete;
+        ScopedLogging& operator=(ScopedLogging&&) = delete;
+    };
+} // namespace pel

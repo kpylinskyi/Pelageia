@@ -1,17 +1,22 @@
 #include "app/window.hpp"
 #include "core/config.hpp"
+#include "core/logging.hpp"
 #include "gl/debug.hpp"
 
 #include <glad/gl.h>
+#include <spdlog/spdlog.h>
 
+#include <cstdio>
 #include <cstdlib>
 #include <exception>
-#include <iostream>
 
 int main()
 {
     try
     {
+        const pel::ScopedLogging logging;
+        spdlog::info("Pelageia starting");
+
         constexpr pel::WindowDesc desc{.debug_context = pel::debug_build};
 
         const pel::Window window{desc};
@@ -35,12 +40,16 @@ int main()
     }
     catch (const std::exception& e)
     {
-        std::cerr << "Fatal: " << e.what() << '\n';
+        // spd logger is shutdown - use fput
+        std::fputs("Fatal: ", stderr);
+        std::fputs(e.what(), stderr);
+        std::fputc('\n', stderr);
         return EXIT_FAILURE;
     }
     catch (...)
     {
-        std::cerr << "Fatal: unknown exception\n";
+        // spd logger is shutdown - use fput
+        std::fputs("Fatal: unknown exception\n", stderr);
         return EXIT_FAILURE;
     }
 }

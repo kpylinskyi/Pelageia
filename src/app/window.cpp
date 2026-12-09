@@ -2,9 +2,9 @@
 
 #include <glad/gl.h> // before GLFW
 #include <GLFW/glfw3.h>
+#include <spdlog/spdlog.h>
 
 #include <cassert>
-#include <iostream>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -18,9 +18,7 @@ namespace pel
 
         void glfw_error_callback(const int error, const char* description) noexcept
         {
-            // GLFW error codes are hex constants.
-            std::cerr << "GLFW [0x" << std::hex << error << std::dec << "]: " << description
-                      << '\n';
+            spdlog::error("GLFW [{:#x}]: {}", error, description);
         }
 
         void acquire_glfw()

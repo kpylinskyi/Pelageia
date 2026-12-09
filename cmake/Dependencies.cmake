@@ -45,3 +45,11 @@ target_include_directories(imgui SYSTEM PUBLIC
 
 target_compile_definitions(imgui PUBLIC GLFW_INCLUDE_NONE)
 target_link_libraries(imgui PUBLIC glfw)
+
+# spdlog: async logger
+FetchContent_Declare(spdlog
+    GIT_REPOSITORY https://github.com/gabime/spdlog.git
+    GIT_TAG        v1.17.0
+    GIT_SHALLOW    TRUE
+    SYSTEM)
+FetchContent_MakeAvailable(spdlog)
