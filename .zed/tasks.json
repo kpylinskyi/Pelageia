@@ -7,7 +7,7 @@
   {
     "label": "Build (Debug)",
     "command": "cmake",
-    "args": ["--build", "--preset", "Debug"]
+    "args": ["--build", "--preset", "debug"]
   },
   {
     "label": "Run (Debug)",
@@ -21,6 +21,6 @@
   {
     "label": "Build (Tidy)",
     "command": "cmake",
-    "args": ["--build", "--preset", "Tidy"]
+    "args": ["--build", "--preset", "tidy"]
   }
 ]
