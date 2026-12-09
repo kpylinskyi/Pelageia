@@ -20,7 +20,7 @@ Checks: >
 
 HeaderFilterRegex: '(include|src)/'
 ExcludeHeaderFilterRegex: '_deps|external' # fetched and vendored libraries
-WarningsAsErrors: ''
+WarningsAsErrors: '*'
 
 CheckOptions:
   # format_error: fmt/spdlog format strings are checked at compile time.
