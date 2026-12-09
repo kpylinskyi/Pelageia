@@ -55,7 +55,7 @@ endif()
 if(MINGW)
     target_link_options(Pelageia PRIVATE -static-libgcc -static-libstdc++)
 
-    get_filename_component(_mingw_bin "${CMAKE_CXX_COMPILER}" DIRECTORY)
+    cmake_path(GET CMAKE_CXX_COMPILER PARENT_PATH _mingw_bin)
     if(EXISTS "${_mingw_bin}/libwinpthread-1.dll")
         add_custom_command(TARGET Pelageia POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
