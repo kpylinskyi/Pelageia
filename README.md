@@ -2,7 +2,7 @@
 
 A GPU-driven renderer in OpenGL 4.6.
 
-[![CI](https://github.com/kpylinskyi/Pelageia/actions/workflows/ci.yml/badge.svg)](https://github.com/kpylinskyi/Pelageia/actions/workflows/ci.yml)
+[![CI](https://github.com/kpylinskyi/Pelageia/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/kpylinskyi/Pelageia/actions/workflows/ci.yml)
 
 ## Build
 
