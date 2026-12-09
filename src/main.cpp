@@ -40,7 +40,7 @@ int main()
     }
     catch (const std::exception& e)
     {
-        // spd logger is shutdown - use fput
+        // spdlog is already shut down here: write with stdio
         std::fputs("Fatal: ", stderr);
         std::fputs(e.what(), stderr);
         std::fputc('\n', stderr);
@@ -48,7 +48,7 @@ int main()
     }
     catch (...)
     {
-        // spd logger is shutdown - use fput
+        // spdlog is already shut down here: write with stdio
         std::fputs("Fatal: unknown exception\n", stderr);
         return EXIT_FAILURE;
     }
