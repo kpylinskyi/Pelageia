@@ -23,6 +23,8 @@ ExcludeHeaderFilterRegex: '_deps|external' # fetched and vendored libraries
 WarningsAsErrors: ''
 
 CheckOptions:
+  # fmt/spdlog format strings are checked at compile time; spdlog catches runtime errors itself.
+  bugprone-exception-escape.IgnoredExceptions: 'format_error'
   misc-non-private-member-variables-in-classes.IgnoreClassesWithAllMemberVariablesBeingPublic: true
   readability-identifier-naming.NamespaceCase: lower_case
   readability-identifier-naming.ClassCase: CamelCase
