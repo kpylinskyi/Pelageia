@@ -17,8 +17,8 @@ FetchContent_Declare(glfw
     GIT_REPOSITORY https://github.com/glfw/glfw.git
     GIT_TAG        3.5.1
     GIT_SHALLOW    TRUE
-    BINARY_DIR     ${CMAKE_BINARY_DIR}/_deps/glfw-build)
-
+    BINARY_DIR     ${CMAKE_BINARY_DIR}/_deps/glfw-build
+    SYSTEM)
 # glm: math
 set(GLM_BUILD_TESTS   OFF CACHE BOOL "" FORCE)
 set(GLM_BUILD_INSTALL OFF CACHE BOOL "" FORCE)
@@ -27,7 +27,8 @@ FetchContent_Declare(glm
     GIT_REPOSITORY https://github.com/g-truc/glm.git
     GIT_TAG        1.0.3
     GIT_SHALLOW    TRUE
-    BINARY_DIR     ${CMAKE_BINARY_DIR}/_deps/glm-build)
+    BINARY_DIR     ${CMAKE_BINARY_DIR}/_deps/glm-build
+    SYSTEM)
 
 # Dear ImGui: debug UI
 FetchContent_Declare(imgui

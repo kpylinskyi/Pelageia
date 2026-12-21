@@ -19,7 +19,7 @@ Checks: >
   -readability-uppercase-literal-suffix
 
 HeaderFilterRegex: '(include|src)/'
-ExcludeHeaderFilterRegex: '_deps|external' # fetched and vendored libraries
+ExcludeHeaderFilterRegex: '_deps|\.deps|external' # fetched and vendored libraries
 WarningsAsErrors: '*'
 
 CheckOptions:
