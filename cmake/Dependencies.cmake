@@ -2,6 +2,11 @@
 include(FetchContent)
 set(FETCHCONTENT_UPDATES_DISCONNECTED ON CACHE BOOL "Skip update checks of fetched dependencies")
 
+# Optional shared download folder; set the PEL_DEPS_DIR environment variable.
+if(DEFINED ENV{PEL_DEPS_DIR})
+    file(TO_CMAKE_PATH "$ENV{PEL_DEPS_DIR}" FETCHCONTENT_BASE_DIR)
+endif()
+
 # GLFW: window, input, OpenGL context
 set(GLFW_BUILD_DOCS     OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_TESTS    OFF CACHE BOOL "" FORCE)
@@ -11,7 +16,8 @@ set(GLFW_INSTALL        OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(glfw
     GIT_REPOSITORY https://github.com/glfw/glfw.git
     GIT_TAG        3.5.1
-    GIT_SHALLOW    TRUE)
+    GIT_SHALLOW    TRUE
+    BINARY_DIR     ${CMAKE_BINARY_DIR}/_deps/glfw-build)
 
 # glm: math
 set(GLM_BUILD_TESTS   OFF CACHE BOOL "" FORCE)
@@ -20,13 +26,15 @@ set(GLM_BUILD_INSTALL OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(glm
     GIT_REPOSITORY https://github.com/g-truc/glm.git
     GIT_TAG        1.0.3
-    GIT_SHALLOW    TRUE)
+    GIT_SHALLOW    TRUE
+    BINARY_DIR     ${CMAKE_BINARY_DIR}/_deps/glm-build)
 
 # Dear ImGui: debug UI
 FetchContent_Declare(imgui
     GIT_REPOSITORY https://github.com/ocornut/imgui.git
     GIT_TAG        v1.93.1-docking
-    GIT_SHALLOW    TRUE)
+    GIT_SHALLOW    TRUE
+    BINARY_DIR     ${CMAKE_BINARY_DIR}/_deps/imgui-build)
 
 FetchContent_MakeAvailable(glfw glm imgui)
 
@@ -51,5 +59,6 @@ FetchContent_Declare(spdlog
     GIT_REPOSITORY https://github.com/gabime/spdlog.git
     GIT_TAG        v1.17.0
     GIT_SHALLOW    TRUE
+    BINARY_DIR     ${CMAKE_BINARY_DIR}/_deps/spdlog-build
     SYSTEM)
 FetchContent_MakeAvailable(spdlog)

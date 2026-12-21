@@ -21,6 +21,7 @@ add_executable(Pelageia)
 target_sources(Pelageia PRIVATE
     src/main.cpp
     src/app/window.cpp
+    src/core/file.cpp
     src/core/logging.cpp
     src/core/paths.cpp
     src/gl/debug.cpp

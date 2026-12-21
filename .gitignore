@@ -43,6 +43,7 @@
 [Bb]uild-*/
 cmake-build-*/
 CMakeUserPresets.json
+.deps/
 
 # CMake generated files
 CMakeFiles/
