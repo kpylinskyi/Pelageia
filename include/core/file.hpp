@@ -1,8 +1,11 @@
-//
-// Created by kpyli on 18/12/2026.
-//
+#pragma once
 
-#ifndef PELAGEIA_FILE_HPP
-#define PELAGEIA_FILE_HPP
+#include <filesystem>
+#include <string>
 
-#endif //PELAGEIA_FILE_HPP
+namespace pel
+{
+    // Reads the whole file byte for byte (no newline conversion).
+    // Throws std::runtime_error if the file cannot be opened or read.
+    [[nodiscard]] std::string read_text_file(const std::filesystem::path& path);
+} // namespace pel
