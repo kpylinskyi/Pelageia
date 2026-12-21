@@ -37,8 +37,16 @@ jobs:
     env:
       CC: ${{ matrix.toolchain.cc }}
       CXX: ${{ matrix.toolchain.cxx }}
+      PEL_DEPS_DIR: ${{ github.workspace }}/.deps
     steps:
       - uses: actions/checkout@v7
+      - name: Cache dependency sources
+        uses: actions/cache@v4
+        with:
+          path: |
+            .deps/*-src
+            .deps/*-subbuild
+          key: deps-${{ runner.os }}-${{ hashFiles('cmake/Dependencies.cmake') }}
       - name: Install GLFW dependencies
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libwayland-dev libxkbcommon-dev xorg-dev
@@ -53,8 +61,17 @@ jobs:
   tidy:
     name: clang-tidy
     runs-on: ubuntu-latest
+    env:
+      PEL_DEPS_DIR: ${{ github.workspace }}/.deps
     steps:
       - uses: actions/checkout@v7
+      - name: Cache dependency sources
+        uses: actions/cache@v4
+        with:
+          path: |
+            .deps/*-src
+            .deps/*-subbuild
+          key: deps-${{ runner.os }}-${{ hashFiles('cmake/Dependencies.cmake') }}
       - name: Install dependencies
         run: |
           sudo apt-get update && sudo apt-get install -y libwayland-dev libxkbcommon-dev xorg-dev
