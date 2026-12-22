@@ -59,6 +59,8 @@ int main()
 
             window.swap_buffers();
         }
+
+        glDeleteVertexArrays(1, &vao);
     }
     catch (const std::exception& e)
     {
