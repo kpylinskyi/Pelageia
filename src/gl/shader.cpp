@@ -85,7 +85,7 @@ namespace pel::gl
         if (!compiled)
         {
             const std::string log = shader_log(m_id);
-            destroy();
+            destroy(); // the destructor does not run when a constructor throws
             throw std::runtime_error(std::format("Compiling {} shader '{}' failed:\n{}",
                                                  stage_name(stage), debug_name, log));
         }
@@ -98,7 +98,6 @@ namespace pel::gl
         destroy();
     }
 
-    // Allow only moving.
     Shader::Shader(Shader&& other) noexcept : m_id(std::exchange(other.m_id, 0)) {}
 
     Shader& Shader::operator=(Shader&& other) noexcept
@@ -143,7 +142,7 @@ namespace pel::gl
         if (!linked)
         {
             const std::string log = program_log(m_id);
-            destroy();
+            destroy(); // the destructor does not run when a constructor throws
             throw std::runtime_error(
                 std::format("Linking program '{}' failed:\n{}", debug_name, log));
         }
