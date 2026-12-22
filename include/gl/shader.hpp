@@ -49,8 +49,8 @@ namespace pel::gl
         Program& operator=(const Program&) = delete;
 
         // Allow only moving.
-        Program(Program&&) noexcept;
-        Program& operator=(Program&&) noexcept;
+        Program(Program&& other) noexcept;
+        Program& operator=(Program&& other) noexcept;
 
         void use() const;
 
