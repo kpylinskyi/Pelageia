@@ -41,3 +41,5 @@ CheckOptions:
   readability-identifier-naming.GlobalConstantCase: lower_case
   readability-identifier-naming.ConstexprVariableCase: lower_case
   readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
+  readability-identifier-naming.EnumCase: CamelCase
+  readability-identifier-naming.EnumConstantCase: UPPER_CASE
