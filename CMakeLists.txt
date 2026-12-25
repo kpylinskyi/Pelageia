@@ -24,8 +24,10 @@ target_sources(Pelageia PRIVATE
     src/core/file.cpp
     src/core/logging.cpp
     src/core/paths.cpp
+    src/gl/buffer.cpp
     src/gl/debug.cpp
     src/gl/shader.cpp
+    src/gl/vertex_array.cpp
 )
 
 target_include_directories(Pelageia PRIVATE ${PROJECT_SOURCE_DIR}/include)
