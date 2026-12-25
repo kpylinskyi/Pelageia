@@ -26,3 +26,8 @@ HTML_COLORSTYLE        = AUTO_DARK
 SOURCE_BROWSER         = NO
 ENABLE_PREPROCESSING   = YES
 MACRO_EXPANSION        = NO
+
+# Graphs (include graphs, collaboration graphs). They need Graphviz: the "dot" program.
+HAVE_DOT               = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES

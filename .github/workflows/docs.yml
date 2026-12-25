@@ -20,8 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install Doxygen
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends doxygen
+      - name: Install Doxygen and Graphviz
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends doxygen graphviz
 
       # Fails the job if a public item has no documentation.
       - name: Generate documentation
