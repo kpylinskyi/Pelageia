@@ -3,6 +3,7 @@
 A GPU-driven renderer in OpenGL 4.6.
 
 [![CI](https://github.com/kpylinskyi/Pelageia/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/kpylinskyi/Pelageia/actions/workflows/ci.yml)
+[![Docs](https://github.com/kpylinskyi/Pelageia/actions/workflows/docs.yml/badge.svg?branch=master)](https://kpylinskyi.github.io/Pelageia/)
 
 ## Build
 
@@ -21,6 +22,14 @@ Each builds into `build/<configure preset>/`, e.g. `build/debug/Pelageia`.
 With MSVC, run these from a Developer Command Prompt so Ninja finds `cl.exe`.
 Configure the `debug` preset once before opening the project in Zed or VS Code: clangd reads
 `build/debug/compile_commands.json` (see `.clangd`).
+
+## Documentation
+
+The API reference is at **<https://kpylinskyi.github.io/Pelageia/>**.
+It is updated on each push to `master`.
+
+To make it locally, install [Doxygen](https://www.doxygen.nl) and run `doxygen` in the project root.
+Then open `build/docs/html/index.html`.
 
 ## Dependencies
 
