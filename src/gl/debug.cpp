@@ -1,4 +1,4 @@
-#include "gl/debug.hpp"
+#include "pel/gl/debug.hpp"
 
 #include <glad/gl.h>
 #include <spdlog/spdlog.h>

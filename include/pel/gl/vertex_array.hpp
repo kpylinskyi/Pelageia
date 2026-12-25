@@ -3,7 +3,7 @@
 /// @file
 /// @brief Vertex arrays: the input format of the vertex shader.
 
-#include "gl/buffer.hpp"
+#include "pel/gl/buffer.hpp"
 
 #include <glad/gl.h>
 

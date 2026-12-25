@@ -1,4 +1,4 @@
-#include "gl/vertex_array.hpp"
+#include "pel/gl/vertex_array.hpp"
 
 #include <cassert>
 #include <stdexcept>

@@ -1,12 +1,12 @@
-#include "app/window.hpp"
-#include "core/config.hpp"
-#include "core/file.hpp"
-#include "core/logging.hpp"
-#include "core/paths.hpp"
-#include "gl/buffer.hpp"
-#include "gl/debug.hpp"
-#include "gl/shader.hpp"
-#include "gl/vertex_array.hpp"
+#include "pel/app/window.hpp"
+#include "pel/core/config.hpp"
+#include "pel/core/file.hpp"
+#include "pel/core/logging.hpp"
+#include "pel/core/paths.hpp"
+#include "pel/gl/buffer.hpp"
+#include "pel/gl/debug.hpp"
+#include "pel/gl/shader.hpp"
+#include "pel/gl/vertex_array.hpp"
 
 #include <glad/gl.h>
 #include <glm/vec2.hpp>

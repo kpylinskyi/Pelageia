@@ -1,4 +1,4 @@
-#include "gl/buffer.hpp"
+#include "pel/gl/buffer.hpp"
 
 #include <stdexcept>
 #include <utility>

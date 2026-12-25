@@ -4,11 +4,11 @@ Pelageia is an OpenGL 4.6 renderer. That compares CPU-driven rendering and GPU-d
 
 ## Modules
 
-| Namespace  | Headers            | Contents                                         |
-|------------|--------------------|--------------------------------------------------|
-| `pel`      | `include/core/`    | Log, files, folders, build settings.             |
-| `pel`      | `include/app/`     | The window and the OpenGL context.               |
-| `pel::gl`  | `include/gl/`      | Wrappers for OpenGL objects: buffers, shaders, vertex arrays. |
+| Namespace | Headers             | Contents                                                      |
+|-----------|---------------------|---------------------------------------------------------------|
+| `pel`     | `include/pel/core/` | Log, files, folders, build settings.                          |
+| `pel`     | `include/pel/app/`  | The window and the OpenGL context.                            |
+| `pel::gl` | `include/pel/gl/`   | Wrappers for OpenGL objects: buffers, shaders, vertex arrays. |
 
 ## Rules for the OpenGL wrappers
 

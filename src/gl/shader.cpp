@@ -1,4 +1,4 @@
-#include "gl/shader.hpp"
+#include "pel/gl/shader.hpp"
 
 #include <cassert>
 #include <cstddef>

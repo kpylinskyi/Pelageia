@@ -1,6 +1,6 @@
-#include "core/logging.hpp"
+#include "pel/core/logging.hpp"
 
-#include "core/config.hpp"
+#include "pel/core/config.hpp"
 
 #include <spdlog/async.h>
 #include <spdlog/sinks/stdout_color_sinks.h>

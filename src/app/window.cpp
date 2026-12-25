@@ -1,4 +1,4 @@
-#include "app/window.hpp"
+#include "pel/app/window.hpp"
 
 #include <glad/gl.h> // before GLFW
 #include <GLFW/glfw3.h>
