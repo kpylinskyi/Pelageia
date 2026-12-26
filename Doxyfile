@@ -22,7 +22,15 @@ QUIET                  = YES
 GENERATE_HTML          = YES
 GENERATE_LATEX         = NO
 GENERATE_TREEVIEW      = YES
-HTML_COLORSTYLE        = AUTO_DARK
+DISABLE_INDEX          = NO
+FULL_SIDEBAR           = NO
+
+# Theme: doxygen-awesome-css v2.5.0 (MIT), https://github.com/jothepro/doxygen-awesome-css
+# The theme has its own dark mode. Keep LIGHT: the AUTO_DARK colors conflict with it.
+HTML_COLORSTYLE        = LIGHT
+HTML_EXTRA_STYLESHEET  = docs/doxygen-awesome/doxygen-awesome.css \
+                         docs/doxygen-awesome/doxygen-awesome-sidebar-only.css
+
 SOURCE_BROWSER         = NO
 ENABLE_PREPROCESSING   = YES
 MACRO_EXPANSION        = NO
