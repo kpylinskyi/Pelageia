@@ -1,6 +1,6 @@
 # Doxygen configuration for Pelageia. Run "doxygen" in the project root.
 PROJECT_NAME           = Pelageia
-PROJECT_BRIEF          = "OpenGL 4.6 renderer: CPU-driven and GPU-driven rendering"
+PROJECT_BRIEF          = "A GPU-driven renderer in OpenGL 4.6."
 OUTPUT_DIRECTORY       = build/docs
 INPUT                  = docs/mainpage.md include
 FILE_PATTERNS          = *.hpp *.md
